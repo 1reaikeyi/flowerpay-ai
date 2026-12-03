@@ -4,8 +4,8 @@ import com.branch.model.dto.ArticleDTO;
 
 import com.branch.model.dto.ArticlePageDTO;
 import com.branch.model.vo.ArticleVO;
-import com.branch.result.PagePart;
-import com.branch.result.Result;
+import com.branch.response.PageParam;
+import com.branch.response.Result;
 import lombok.extern.slf4j.Slf4j;
 import com.branch.service.ArticleService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -50,8 +50,8 @@ public class ArticleController {
      */
     @GetMapping("/all")
     public Result read(@Validated ArticlePageDTO articlePageDTO) {
-        PagePart<ArticleVO> pagePart = articleService.readPage(articlePageDTO);
-        return Result.success(pagePart);
+        PageParam<ArticleVO> pageParam = articleService.readPage(articlePageDTO);
+        return Result.success(pageParam);
     }
 
     /**

@@ -4,7 +4,7 @@ import com.branch.model.dto.FestivalDetailDTO;
 import com.branch.model.vo.FestivalDetailVO;
 import com.branch.service.FestivalDetailService;
 import com.branch.model.OperationSuccessEnum;
-import com.branch.result.Result;
+import com.branch.response.Result;
 import lombok.extern.slf4j.Slf4j;
 
 import org.springframework.beans.factory.annotation.Autowired;

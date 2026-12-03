@@ -1,6 +1,6 @@
 package start.monitor;
 
-import com.branch.result.Result;
+import com.branch.response.Result;
 import com.branch.framework.redis.RedisExporter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;

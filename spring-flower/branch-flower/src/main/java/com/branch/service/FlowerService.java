@@ -1,7 +1,7 @@
 package com.branch.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.branch.result.PagePart;
+import com.branch.response.PageParam;
 import com.branch.model.dto.FlowerDTO;
 import com.branch.model.dto.FlowerPageDTO;
 import com.branch.model.entity.Flower;
@@ -22,7 +22,7 @@ public interface FlowerService extends IService<Flower> {
 
     void deleteCache(List<Long> ids);
 
-    PagePart<FlowerVO> readPage(FlowerPageDTO flowerPageDTO);
+    PageParam<FlowerVO> readPage(FlowerPageDTO flowerPageDTO);
 
     FlowerDTO create(FlowerDTO flowerDTO);
 

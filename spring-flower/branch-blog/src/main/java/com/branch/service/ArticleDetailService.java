@@ -6,7 +6,7 @@ import com.branch.model.dto.ArticleDetailDTO;
 import com.branch.model.dto.ArticleDetailPageDTO;
 import com.branch.model.entity.ArticleDetail;
 import com.branch.model.vo.ArticleDetailVO;
-import com.branch.result.PagePart;
+import com.branch.response.PageParam;
 
 import java.util.List;
 
@@ -20,5 +20,5 @@ public interface ArticleDetailService extends IService<ArticleDetail> {
     void updateCache(ArticleDetailDTO articleDetail);
     void deleteCache(List<Long> ids);
 
-    PagePart<ArticleDetailVO> queryPublishedPage(ArticleDetailPageDTO articleDetailPageDTO);
+    PageParam<ArticleDetailVO> queryPublishedPage(ArticleDetailPageDTO articleDetailPageDTO);
 }

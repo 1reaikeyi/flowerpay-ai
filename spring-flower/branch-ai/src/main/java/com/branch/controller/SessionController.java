@@ -8,7 +8,7 @@ import com.branch.model.vo.SessionVO;
 import com.branch.service.session.SessionService;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 
-import com.branch.result.Result;
+import com.branch.response.Result;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 

@@ -5,7 +5,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import com.branch.model.dto.BlogCommentsDTO;
 import com.branch.service.BlogCommentsService;
-import com.branch.result.Result;
+import com.branch.response.Result;
 
 @RestController
 @RequestMapping("/blog/comments")

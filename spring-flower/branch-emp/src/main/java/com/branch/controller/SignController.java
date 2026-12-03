@@ -1,7 +1,7 @@
 package com.branch.controller;
 
 import com.branch.model.dto.TimeDTO;
-import com.branch.result.Result;
+import com.branch.response.Result;
 import com.branch.service.SignService;
 
 import org.springframework.beans.factory.annotation.Autowired;

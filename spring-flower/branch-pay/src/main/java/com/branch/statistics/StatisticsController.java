@@ -1,10 +1,10 @@
-package start.statistics;
+package com.branch.statistics;
 
-import com.branch.result.Result;
+import com.branch.response.Result;
 import com.branch.model.OperationSuccessEnum;
-import start.statistics.vo.OrderStatisticsVO;
-import start.statistics.vo.StatisticsVO;
-import start.statistics.vo.TopStatisticsVO;
+import com.branch.statistics.vo.OrderStatisticsVO;
+import com.branch.statistics.vo.StatisticsVO;
+import com.branch.statistics.vo.TopStatisticsVO;
 
 
 import org.springframework.beans.factory.annotation.Autowired;

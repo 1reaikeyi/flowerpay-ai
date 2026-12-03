@@ -8,7 +8,7 @@ import com.branch.model.dto.*;
 import com.branch.model.dto.page.EmployeePageDTO;
 import com.branch.model.entity.Employee;
 import com.branch.model.vo.EmployeeVO;
-import com.branch.result.PagePart;
+import com.branch.response.PageParam;
 
 import java.util.List;
 
@@ -26,7 +26,7 @@ public interface EmployeeService extends IService<Employee> {
     void logout();
 
     EmployeeVO readById(Long id);
-    PagePart<EmployeeVO> readPage(EmployeePageDTO employeePageDTO);
+    PageParam<EmployeeVO> readPage(EmployeePageDTO employeePageDTO);
     void updateBySelf(EmployeeDTO employeeDTO);
     void deleteById(List<Long> ids);
     void updatePassword(EditPasswordDTO editPasswordDTO);

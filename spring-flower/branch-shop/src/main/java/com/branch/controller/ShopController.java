@@ -2,8 +2,8 @@ package com.branch.controller;
 
 
 import com.branch.model.dto.ShopDTO;
-import com.branch.result.Result;
-import com.branch.result.ScrollPart;
+import com.branch.response.Result;
+import com.branch.response.ScrollParam;
 import com.branch.service.ShopService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -24,7 +24,7 @@ public class ShopController {
     public Result ofType(@RequestParam Long typeId,
                          @RequestParam(required = false) Long lastId, @RequestParam(required = false) Long offset,
                          @RequestParam(required = false) Double x, @RequestParam(required = false) Double y) {
-        ScrollPart scrollPart = shopService.queryByType(typeId, lastId, offset, x, y);
-        return Result.success(scrollPart);
+        ScrollParam scrollParam = shopService.queryByType(typeId, lastId, offset, x, y);
+        return Result.success(scrollParam);
     }
 }

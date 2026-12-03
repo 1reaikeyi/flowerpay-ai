@@ -1,4 +1,4 @@
-package com.branch.result;
+package com.branch.response;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -12,7 +12,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Data
-public class ScrollPart<T> {
+public class ScrollParam<T> {
     /**
      * 数据列表
      */

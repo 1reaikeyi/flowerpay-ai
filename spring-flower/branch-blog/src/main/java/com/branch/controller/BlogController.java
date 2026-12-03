@@ -4,15 +4,15 @@ import com.branch.model.dto.BlogDTO;
 
 import com.branch.model.dto.BlogPageDTO;
 import com.branch.model.vo.BlogVO;
-import com.branch.result.PagePart;
+import com.branch.response.PageParam;
 import jakarta.websocket.server.PathParam;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import com.branch.service.BlogService;
-import com.branch.result.Result;
-import com.branch.result.ScrollPart;
+import com.branch.response.Result;
+import com.branch.response.ScrollParam;
 
 @RestController
 @RequestMapping("/blog")
@@ -34,8 +34,8 @@ public class BlogController {
 
     @GetMapping("/all")
     public Result readBlog(@Validated BlogPageDTO blogPageDTO) {
-        PagePart<BlogVO> pagePart = blogService.readAll(blogPageDTO);
-        return Result.success(pagePart);
+        PageParam<BlogVO> pageParam = blogService.readAll(blogPageDTO);
+        return Result.success(pageParam);
     }
 
     @PostMapping("/liked")
@@ -55,7 +55,7 @@ public class BlogController {
 
     @GetMapping("/liked/of/follow")
     public Result follow(@RequestParam(required = false) Long max, Long offset) {
-        ScrollPart scrollPart = blogService.followScroll(max, offset);
-        return Result.success(scrollPart);
+        ScrollParam scrollParam = blogService.followScroll(max, offset);
+        return Result.success(scrollParam);
     }
 }

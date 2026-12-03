@@ -11,8 +11,8 @@ import com.branch.model.vo.FlowerVO;
 import com.branch.service.FlowerDetailService;
 import com.branch.service.FlowerService;
 import com.branch.model.OperationSuccessEnum;
-import com.branch.result.PagePart;
-import com.branch.result.Result;
+import com.branch.response.PageParam;
+import com.branch.response.Result;
 import lombok.extern.slf4j.Slf4j;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -56,8 +56,8 @@ public class FlowerController {
     @OperationLogging(operation = OperationSuccessEnum.READ)
     @GetMapping("/all")
     public Result readPage(FlowerPageDTO flowerPageDTO) {
-        PagePart<FlowerVO> flowerVOPagePart = flowerService.readPage(flowerPageDTO);
-        return Result.success(flowerVOPagePart);
+        PageParam<FlowerVO> flowerVOPageParam = flowerService.readPage(flowerPageDTO);
+        return Result.success(flowerVOPageParam);
     }
 
     @PreAuthorize("hasRole('ADMIN')")

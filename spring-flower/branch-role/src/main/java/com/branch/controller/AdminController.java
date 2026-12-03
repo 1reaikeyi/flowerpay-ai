@@ -6,8 +6,8 @@ import com.branch.model.dto.page.EmployeePageDTO;
 import com.branch.model.vo.EmployeeVO;
 import com.branch.service.*;
 import com.branch.model.OperationSuccessEnum;
-import com.branch.result.PagePart;
-import com.branch.result.Result;
+import com.branch.response.PageParam;
+import com.branch.response.Result;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -59,8 +59,8 @@ public class AdminController {
     @OperationLogging(operation = OperationSuccessEnum.READ)
     @GetMapping("/all")
     public Result readPage( @Validated EmployeePageDTO employeePageDTO) {
-        PagePart<EmployeeVO> employeeVOPagePart = employeeService.readPage(employeePageDTO);
-        return Result.success(employeeVOPagePart);
+        PageParam<EmployeeVO> employeeVOPageParam = employeeService.readPage(employeePageDTO);
+        return Result.success(employeeVOPageParam);
     }
     @PreAuthorize("hasAnyAuthority('admin:delete')")
     @OperationLogging(operation = OperationSuccessEnum.DELETE)

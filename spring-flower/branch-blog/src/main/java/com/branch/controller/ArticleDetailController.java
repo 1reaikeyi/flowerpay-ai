@@ -4,13 +4,13 @@ import com.branch.model.dto.ArticleDetailDTO;
 
 import com.branch.model.dto.ArticleDetailPageDTO;
 import com.branch.model.vo.ArticleDetailVO;
-import com.branch.result.PagePart;
+import com.branch.response.PageParam;
 import lombok.extern.slf4j.Slf4j;
 import com.branch.service.ArticleDetailService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-import com.branch.result.Result;
+import com.branch.response.Result;
 
 import java.util.List;
 
@@ -40,7 +40,7 @@ public class ArticleDetailController {
 
     @GetMapping("/all")
     public Result readArticlePage(@Validated ArticleDetailPageDTO articleDetailPageDTO){
-        PagePart<ArticleDetailVO> result = articleDetailService.queryPublishedPage(articleDetailPageDTO);
+        PageParam<ArticleDetailVO> result = articleDetailService.queryPublishedPage(articleDetailPageDTO);
         return Result.success(result);
     }
 

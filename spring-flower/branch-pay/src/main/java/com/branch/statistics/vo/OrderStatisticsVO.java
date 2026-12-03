@@ -1,15 +1,17 @@
-package start.statistics.vo;
+package com.branch.statistics.vo;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+/**
+ * 鲜花订单状态统计 VO
+ */
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class TopStatisticsVO {
-    private Long id;
+public class OrderStatisticsVO {
+    private Long status;
     private String name;
     private Long count;
-
 }

@@ -1,7 +1,7 @@
 package com.branch.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.branch.result.PagePart;
+import com.branch.response.PageParam;
 import com.branch.model.dto.FestivalDTO;
 import com.branch.model.dto.FestivalPageDTO;
 import com.branch.model.entity.Festival;
@@ -20,7 +20,7 @@ public interface FestivalService extends IService<Festival> {
     FestivalVO readCache(Long id);
     void updateCache(FestivalDTO festivalDTO);
     void deleteCache(List<Long> ids);
-    PagePart<FestivalVO> readPage(FestivalPageDTO festivalPageDTO);
+    PageParam<FestivalVO> readPage(FestivalPageDTO festivalPageDTO);
     List<FestivalDetailVO> readFestivalDetail(Long id);
     List<FestivalDetailVO> readOfFlower(Long id);
     List<FestivalDetailVO> readOfObject(String object);

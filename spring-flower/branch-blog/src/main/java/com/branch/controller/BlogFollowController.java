@@ -4,7 +4,7 @@ package com.branch.controller;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import com.branch.service.BlogFollowerService;
-import com.branch.result.Result;
+import com.branch.response.Result;
 
 import java.util.List;
 

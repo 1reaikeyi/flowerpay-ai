@@ -1,7 +1,7 @@
 package com.branch.controller;
 
 import com.branch.model.dto.BlogSelfDTO;
-import com.branch.result.Result;
+import com.branch.response.Result;
 import com.branch.service.BlogSelfService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;

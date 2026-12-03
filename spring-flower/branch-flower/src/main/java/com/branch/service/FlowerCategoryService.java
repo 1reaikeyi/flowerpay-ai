@@ -1,7 +1,7 @@
 package com.branch.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.branch.result.PagePart;
+import com.branch.response.PageParam;
 import com.branch.model.dto.FlowerCategoryPageDTO;
 import com.branch.model.dto.FlowerCategoryDTO;
 import com.branch.model.entity.FlowerCategory;
@@ -21,7 +21,7 @@ public interface FlowerCategoryService extends IService<FlowerCategory> {
 
     List<FlowerCategoryVO> readByType(Long type);
 
-    PagePart<FlowerCategoryVO> readPage(FlowerCategoryPageDTO flowerCategoryPageDTO);
+    PageParam<FlowerCategoryVO> readPage(FlowerCategoryPageDTO flowerCategoryPageDTO);
 
     void updateByObject(FlowerCategoryDTO categoryDTO);
 

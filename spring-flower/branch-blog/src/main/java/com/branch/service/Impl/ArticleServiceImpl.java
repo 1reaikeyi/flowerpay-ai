@@ -13,7 +13,7 @@ import com.branch.model.dto.ArticlePageDTO;
 import com.branch.model.vo.ArticleVO;
 import com.branch.model.wrapper.LogicData;
 import com.branch.service.mapper.ArticleMapper;
-import com.branch.result.PagePart;
+import com.branch.response.PageParam;
 import com.github.benmanes.caffeine.cache.Cache;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
@@ -66,18 +66,18 @@ public class ArticleServiceImpl extends ServiceImpl<ArticleMapper, Article> impl
     }
 
     @Override
-    public PagePart<ArticleVO> readPage(ArticlePageDTO articlePageDTO) {
+    public PageParam<ArticleVO> readPage(ArticlePageDTO articlePageDTO) {
         IPage<Article> page = new Page<>(articlePageDTO.getPage(), articlePageDTO.getPageSize());
         IPage<Article> articlePage = this.page(page);
         List<ArticleVO> voList = articlePage.getRecords().stream()
                 .map(a -> BeanUtil.toBean(a, ArticleVO.class))
                 .collect(Collectors.toList());
-        PagePart<ArticleVO> pagePart = new PagePart<>();
-        pagePart.setList(voList);
-        pagePart.setTotal(articlePage.getTotal());
-        pagePart.setPageSize(articlePage.getSize());
-        pagePart.setPageNum(articlePage.getCurrent());
-        return pagePart;
+        PageParam<ArticleVO> pageParam = new PageParam<>();
+        pageParam.setList(voList);
+        pageParam.setTotal(articlePage.getTotal());
+        pageParam.setPageSize(articlePage.getSize());
+        pageParam.setPageNum(articlePage.getCurrent());
+        return pageParam;
     }
 
     @Override

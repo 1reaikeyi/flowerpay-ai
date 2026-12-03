@@ -10,7 +10,7 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.branch.constant.ErrorConstant;
 import com.branch.constant.RedisPrefixConstant;
 import com.branch.exception.ModelFailedException;
-import com.branch.result.PagePart;
+import com.branch.response.PageParam;
 import com.branch.service.mapper.FlowerCategoryMapper;
 import com.branch.model.dto.FlowerCategoryPageDTO;
 import com.branch.model.dto.FlowerCategoryDTO;
@@ -67,7 +67,7 @@ public class FlowerCategoryServiceImpl extends ServiceImpl<FlowerCategoryMapper,
     }
     @CacheEvict(allEntries = true)
     @Override
-    public PagePart<FlowerCategoryVO> readPage(FlowerCategoryPageDTO flowerCategoryPageDTO) {
+    public PageParam<FlowerCategoryVO> readPage(FlowerCategoryPageDTO flowerCategoryPageDTO) {
         LambdaQueryWrapper<FlowerCategory> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.like(flowerCategoryPageDTO.getType() != null, FlowerCategory::getType, flowerCategoryPageDTO.getType());
         IPage page = new Page(flowerCategoryPageDTO.getPage(), flowerCategoryPageDTO.getPageSize());
@@ -75,7 +75,7 @@ public class FlowerCategoryServiceImpl extends ServiceImpl<FlowerCategoryMapper,
         List<FlowerCategoryVO> voList = flowerCategoryIPage.getRecords().stream()
                 .map(flowerCategory -> BeanUtil.copyProperties(flowerCategory, FlowerCategoryVO.class))
                 .collect(Collectors.toList());
-        PagePart<FlowerCategoryVO> result = new PagePart<>();
+        PageParam<FlowerCategoryVO> result = new PageParam<>();
         result.setTotal(flowerCategoryIPage.getTotal());
         result.setList(voList);                         // 当前页数据
         result.setPageNum(flowerCategoryIPage.getCurrent());  // 当前页码

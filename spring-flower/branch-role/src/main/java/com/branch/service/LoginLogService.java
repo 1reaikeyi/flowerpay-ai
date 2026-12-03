@@ -2,7 +2,7 @@ package com.branch.service;
 
 import com.branch.model.entity.LoginLog;
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.branch.result.PagePart;
+import com.branch.response.PageParam;
 
 import java.util.List;
 
@@ -16,7 +16,7 @@ import java.util.List;
  */
 public interface LoginLogService extends IService<LoginLog> {
 
-    PagePart<LoginLog> read();
+    PageParam<LoginLog> read();
 
     void deleteRole(List<Long> ids);
 }

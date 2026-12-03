@@ -9,8 +9,8 @@ import com.branch.model.enums.OrderStatusEnum;
 import com.branch.model.vo.FlowerOrderVO;
 import com.branch.service.FlowerOrderService;
 import com.branch.model.OperationSuccessEnum;
-import com.branch.result.PagePart;
-import com.branch.result.Result;
+import com.branch.response.PageParam;
+import com.branch.response.Result;
 import com.branch.framework.zhifubao.PayDTO;
 import com.branch.framework.zhifubao.RefundDTO;
 import com.branch.framework.zhifubao.service.ZhifubaoService;
@@ -44,8 +44,8 @@ public class FlowerOrderController {
     @OperationLogging(operation = OperationSuccessEnum.READ)
     @GetMapping("/all")
     public Result readPage(FlowerOrderPageDTO flowerOrderPageDTO) {
-        PagePart<FlowerOrderVO> flowerOrderVOPagePart = flowerOrderService.readPage(flowerOrderPageDTO);
-        return Result.success(flowerOrderVOPagePart);
+        PageParam<FlowerOrderVO> flowerOrderVOPageParam = flowerOrderService.readPage(flowerOrderPageDTO);
+        return Result.success(flowerOrderVOPageParam);
     }
 
     @PreAuthorize("hasRole('USER')")

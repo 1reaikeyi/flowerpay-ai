@@ -15,62 +15,73 @@ spring-flower/
 ├── framework/                       # 基础设施（framework 包）
 │   ├── aop / bo / interceptor / thread            # 操作日志切面、UserBO、敏感词、线程池
 │   ├── exceptionhandle / mybatis / redis          # 全局异常、字段填充 + DruidFilter、Redis 指标
+│   ├── json / validation                          # Jackson 序列化、参数校验分组
 │   ├── properties / security                      # Jwt / AliOss 配置、Admin / User 认证
-│   └── wechat / zhifubao                          # 微信 / 支付宝支付封装
+│   ├── wechat / zhifubao                          # 微信 / 支付宝支付封装
+│   └── controller / model / service               # 操作日志 OperateLog
 │
-├── branch-system/                   # 公共基础
-│   ├── common/                      # 常量、异常、系统枚举（file/ 文件异常）
-│   ├── result/                      # Result / PageResult / ScrollResult
-│   └── controller / domain / mapper / service     # 操作日志 OperateLog
+├── system/                          # 公共基础
+│   ├── common/                      # 通用封装（含 system/ 系统枚举）
+│   ├── constant / exception         # 常量、业务异常
+│   └── result/                      # Result / PageResult / ScrollResult
 │
 ├── branch-file/                     # 文件上传
 │   └── config / controller / util   # OSS 配置、本地与 OSS 上传、AliOssUtil
 │
 ├── branch-flower/                   # 鲜花商品
-│   ├── controller/admin · user      # 鲜花 / 详情 / 分类 / 节日
-│   ├── domain/                      # bo / dto / entity / vo / wrapper
-│   └── mapper / service             # Mapper + Service 实现
+│   ├── controller/                  # 鲜花 / 详情 / 分类 / 节日 / 节日详情
+│   ├── model/                       # bo / dto / entity / vo / wrapper
+│   └── service/                     # Service + impl + mapper
 │
 ├── branch-pay/                      # 订单与支付
-│   ├── controller/admin · user      # 订单
-│   ├── domain/                      # dto / entity / enums / vo
-│   ├── mapper / service             # 订单、明细、支付
+│   ├── controller/                  # 鲜花订单
+│   ├── model/                       # dto / entity / enums / vo
+│   ├── service/                     # 订单、明细、支付
 │   └── wallet/                      # 支付宝支付 / 授权登录
 │
-├── branch-emp/                      # 员工、角色、权限、登录
+├── branch-role/                     # 管理员、角色、权限、登录
 │   ├── controller/                  # 管理员 / 角色 / 权限 / 用户 / Excel / 登录日志
-│   ├── domain/                      # dto（含 page/）/ entity / excel / vo
-│   ├── filter / mapper / util       # 刷新过滤器、Mapper XML、JwtUtil
+│   ├── model/                       # dto（含 page/）/ entity / excel / vo
+│   ├── filter / util                # 刷新过滤器、JwtUtil
 │   └── service/                     # Service + impl，login/ 登录服务
 │
 ├── branch-user/                     # C 端用户
-│   └── controller / domain / mapper / service     # 收货地址、购物车
-│
-├── branch-blog/                     # 博客与文章
-│   └── controller / domain / mapper / service     # 博客 / 文章 / 评论 / 关注 / 个人主页
-│
-├── branch-manage/                   # 店铺状态与签到
-│   └── controller / domain / mapper / service     # AdminShop / Shop / Sign
-│
-├── branch-shop/                     # 店铺与店铺类型（默认包）
-│   └── controller / domain / mapper / service
-│
-├── branch-second/                   # 优惠券与秒杀
-│   ├── controller / domain / mapper / service
-│   └── resources/                   # redis-seckill.lua / redis-unlock.lua
+│   ├── controller/                  # 收货地址、购物车
+│   └── model / service              # dto / entity / vo + Service
 │
 ├── branch-ai/                       # AI 业务
 │   ├── controller/                  # 对话 / 识图 / 会话，config/、graph/
-│   ├── domain/                      # dto / entity / enums / vo
+│   ├── model/                       # bo / dto / entity / enums / vo
+│   ├── properties/                  # AI 配置属性
 │   └── service/                     # memory / rag / session / tool / visual
 │
+├── branch-blog/                     # 博客与文章
+│   ├── controller/                  # 博客 / 文章 / 详情 / 评论 / 关注 / 个人主页
+│   └── model / service              # dto / entity / vo / wrapper + Service
+│
+├── branch-emp/                      # 店铺营业状态与签到
+│   └── model / service              # Shop 营业状态、Sign 签到
+│
+├── branch-shop/                     # 店铺与店铺类型
+│   └── model / service              # Shop / ShopType
+│
+├── branch-second/                   # 优惠券与秒杀
+│   ├── controller/                  # 优惠券 / 秒杀 / 核销
+│   ├── model / service
+│   └── resources/                   # second.lua / second-async.lua / second-rollback.lua
+│
+├── branch-navigation/               # 房源搜索（Redis JSON + Redisson Lua）
+│   ├── controller/                  # HouseSearchController
+│   ├── model/                       # House / Community / District / BusinessCircle / GeoPoint + vo
+│   └── service/
+│
 ├── start-main/                      # 主业务服务（8080）
-│   ├── java/start/                  # config / monitor / statistics / websocket / FlowerApplication
-│   └── resources/                   # application·mysql·redis yml、logback、static
+│   ├── java/start/                  # config / monitor / paysubmit / statistics / websocket / FlowerApplication
+│   └── resources/                   # application·mysql·redis yml（redis 含单机 / 哨兵 / 集群三套）、logback、static
 │
 ├── start-ai/                        # AI 服务（8081）
 │   ├── java/start/                  # config / AIApplication
-│   └── resources/                   # ai.yml / session.yml / system-message.txt 等
+│   └── resources/                   # ai.yml / application.yml / mysql·redis yml / session.yml / system-message.txt
 │
 ├── start-generator/                 # 代码生成器
 │

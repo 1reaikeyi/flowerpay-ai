@@ -5,8 +5,8 @@ import com.branch.model.dto.UserAddressDTO;
 import com.branch.model.vo.UserAddressVO;
 import com.branch.service.UserAddressService;
 
-import com.branch.result.ScrollPart;
-import com.branch.result.Result;
+import com.branch.response.ScrollParam;
+import com.branch.response.Result;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -42,8 +42,8 @@ public class UserAddressController {
     @OperationLogging(operation = OperationSuccessEnum.READ)
     @GetMapping("/all")
     public Result readAddress(Long offset, Long current) {
-        ScrollPart<UserAddressVO> scrollPart = userAddressService.readPage(offset,current);
-        return Result.success(scrollPart);
+        ScrollParam<UserAddressVO> scrollParam = userAddressService.readPage(offset,current);
+        return Result.success(scrollParam);
     }
     @PreAuthorize("hasRole('USER')")
     @OperationLogging(operation = OperationSuccessEnum.UPDATE)

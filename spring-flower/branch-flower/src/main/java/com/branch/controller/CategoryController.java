@@ -7,8 +7,8 @@ import com.branch.model.vo.FlowerCategoryVO;
 import com.branch.model.vo.FlowerVO;
 import com.branch.service.FlowerCategoryService;
 import com.branch.model.OperationSuccessEnum;
-import com.branch.result.PagePart;
-import com.branch.result.Result;
+import com.branch.response.PageParam;
+import com.branch.response.Result;
 import lombok.extern.slf4j.Slf4j;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -48,8 +48,8 @@ public class CategoryController {
     @OperationLogging(operation = OperationSuccessEnum.READ)
     @GetMapping("/all")
     public Result readPage( @Validated FlowerCategoryPageDTO flowerCategoryPageDTO) {
-        PagePart<FlowerCategoryVO> flowerCategoryVOPagePart = flowerCategoryService.readPage(flowerCategoryPageDTO);
-        return Result.success(flowerCategoryVOPagePart);
+        PageParam<FlowerCategoryVO> flowerCategoryVOPageParam = flowerCategoryService.readPage(flowerCategoryPageDTO);
+        return Result.success(flowerCategoryVOPageParam);
     }
 
     @PreAuthorize("hasRole('ADMIN')")

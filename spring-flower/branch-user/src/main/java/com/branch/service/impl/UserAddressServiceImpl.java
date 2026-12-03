@@ -9,7 +9,7 @@ import com.branch.service.mapper.UserAddressMapper;
 import com.branch.service.UserAddressService;
 import com.branch.constant.ErrorConstant;
 import com.branch.exception.ModelFailedException;
-import com.branch.result.ScrollPart;
+import com.branch.response.ScrollParam;
 import com.branch.model.dto.UserAddressDTO;
 import com.branch.model.entity.UserAddress;
 import org.springframework.stereotype.Service;
@@ -51,8 +51,8 @@ public class UserAddressServiceImpl extends ServiceImpl<UserAddressMapper, UserA
     }
 
     @Override
-    public ScrollPart<UserAddressVO> readPage(Long offset, Long current) {
-        ScrollPart<UserAddressVO> scrollPart = new ScrollPart();
+    public ScrollParam<UserAddressVO> readPage(Long offset, Long current) {
+        ScrollParam<UserAddressVO> scrollParam = new ScrollParam();
         offset = offset == null ? LIMIT_NUMBER : offset;
         Long userId = SecurityContextParam.getCurrentUserId();
         List<UserAddress> userAddressList = this.lambdaQuery()
@@ -61,15 +61,15 @@ public class UserAddressServiceImpl extends ServiceImpl<UserAddressMapper, UserA
                 .list();
         List<UserAddressVO> userAddressVOList = BeanUtil.copyToList(userAddressList, UserAddressVO.class);
         if(userAddressList.size() == 0 || userAddressList == null){
-            scrollPart.setList(null);
-            scrollPart.setMinTime(0L);
-            scrollPart.setOffset(LIMIT_NUMBER);
-            return scrollPart;
+            scrollParam.setList(null);
+            scrollParam.setMinTime(0L);
+            scrollParam.setOffset(LIMIT_NUMBER);
+            return scrollParam;
         }
-        scrollPart.setList(userAddressVOList);
-        scrollPart.setMinTime(userAddressList.get(userAddressList.size() - 1).getId());
-        scrollPart.setOffset(LIMIT_NUMBER);
-        return scrollPart;
+        scrollParam.setList(userAddressVOList);
+        scrollParam.setMinTime(userAddressList.get(userAddressList.size() - 1).getId());
+        scrollParam.setOffset(LIMIT_NUMBER);
+        return scrollParam;
     }
 
     @Override

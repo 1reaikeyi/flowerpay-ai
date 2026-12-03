@@ -7,7 +7,7 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.branch.service.*;
-import com.branch.result.PagePart;
+import com.branch.response.PageParam;
 
 
 import com.branch.framework.zhifubao.PayDTO;
@@ -51,7 +51,7 @@ public class FlowerOrderServiceImpl extends ServiceImpl<FlowerOrderMapper, Flowe
     }
 
     @Override
-    public PagePart<FlowerOrderVO> readPage(FlowerOrderPageDTO flowerOrderPageDTO) {
+    public PageParam<FlowerOrderVO> readPage(FlowerOrderPageDTO flowerOrderPageDTO) {
         LambdaQueryWrapper<FlowerOrder> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.eq(flowerOrderPageDTO.getStatus() != null,
                 FlowerOrder::getStatus, flowerOrderPageDTO.getStatus());
@@ -61,7 +61,7 @@ public class FlowerOrderServiceImpl extends ServiceImpl<FlowerOrderMapper, Flowe
                 .map(flowerOrder -> BeanUtil.copyProperties(flowerOrder, FlowerOrderVO.class))
                 .collect(Collectors.toList());
 
-        PagePart<FlowerOrderVO> result = new PagePart<>();
+        PageParam<FlowerOrderVO> result = new PageParam<>();
         result.setTotal(flowerOrderIPage.getTotal());
         result.setList(voList);                         // 当前页数据
         result.setPageNum(flowerOrderIPage.getCurrent());  // 当前页码

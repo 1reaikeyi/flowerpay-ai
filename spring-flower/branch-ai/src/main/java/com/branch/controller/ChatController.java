@@ -3,7 +3,7 @@ package com.branch.controller;
 import com.branch.model.dto.ChatDTO;
 import com.branch.model.vo.ChatEventVO;
 import com.branch.service.rag.Chat;
-import com.branch.result.Result;
+import com.branch.response.Result;
 import org.springframework.ai.document.Document;
 import org.springframework.ai.embedding.EmbeddingResponse;
 

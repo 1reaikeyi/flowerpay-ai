@@ -8,8 +8,8 @@ import com.branch.model.dto.BlogDTO;
 import com.branch.model.dto.BlogPageDTO;
 import com.branch.model.entity.Blog;
 import com.branch.model.vo.BlogVO;
-import com.branch.result.PagePart;
-import com.branch.result.ScrollPart;
+import com.branch.response.PageParam;
+import com.branch.response.ScrollParam;
 
 import java.util.Set;
 
@@ -43,8 +43,8 @@ public interface BlogService extends IService<Blog> {
     /**
      * 关注流收件箱：滚动分页查询已关注用户发布的博客
      */
-    ScrollPart followScroll(Long max, Long offset);
+    ScrollParam followScroll(Long max, Long offset);
 
-    PagePart<BlogVO> readAll(BlogPageDTO blogPageDTO);
+    PageParam<BlogVO> readAll(BlogPageDTO blogPageDTO);
 
 }

@@ -1,4 +1,4 @@
-package com.branch.result;
+package com.branch.response;
 
 import lombok.Data;
 

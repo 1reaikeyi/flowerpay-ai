@@ -6,7 +6,7 @@ import com.branch.model.dto.RoleDTO;
 import com.branch.model.dto.page.RolePageDTO;
 import com.branch.model.entity.Role;
 import com.branch.model.vo.RoleVO;
-import com.branch.result.PagePart;
+import com.branch.response.PageParam;
 
 import java.util.List;
 
@@ -24,7 +24,7 @@ public interface RoleService extends IService<Role> {
 
     void deleteRole(List<Long> ids);
 
-    PagePart<RoleVO> read(RolePageDTO rolePageDTO);
+    PageParam<RoleVO> read(RolePageDTO rolePageDTO);
 
     RoleDTO createRole(RoleDTO roleDTO);
 }

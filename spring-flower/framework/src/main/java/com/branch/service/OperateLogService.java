@@ -3,7 +3,7 @@ package com.branch.service;
 import com.branch.model.entity.OperateLog;
 import com.branch.model.vo.OperateLogVO;
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.branch.result.PagePart;
+import com.branch.response.PageParam;
 
 import java.util.List;
 
@@ -19,5 +19,5 @@ public interface OperateLogService extends IService<OperateLog> {
 
     void deleteByIds(List<Long> ids);
 
-    PagePart<OperateLogVO> readPage(OperateLog operateLog);
+    PageParam<OperateLogVO> readPage(OperateLog operateLog);
 }

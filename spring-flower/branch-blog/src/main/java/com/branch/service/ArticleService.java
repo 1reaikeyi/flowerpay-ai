@@ -5,7 +5,7 @@ import com.branch.model.dto.ArticleDTO;
 import com.branch.model.dto.ArticlePageDTO;
 import com.branch.model.entity.Article;
 import com.branch.model.vo.ArticleVO;
-import com.branch.result.PagePart;
+import com.branch.response.PageParam;
 
 import java.util.List;
 
@@ -16,7 +16,7 @@ import java.util.List;
 public interface ArticleService extends IService<Article> {
 
     ArticleDTO create(ArticleDTO articleDTO);
-    PagePart<ArticleVO> readPage(ArticlePageDTO articlePageDTO);
+    PageParam<ArticleVO> readPage(ArticlePageDTO articlePageDTO);
     ArticleVO readCache(Long id);
     void updateCache(ArticleDTO article);
     void deleteCache(List<Long> id);

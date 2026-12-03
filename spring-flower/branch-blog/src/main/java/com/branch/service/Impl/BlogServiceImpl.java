@@ -9,7 +9,7 @@ import com.branch.constant.RedisPrefixConstant;
 import com.branch.model.dto.BlogPageDTO;
 import com.branch.model.entity.BlogFollower;
 import com.branch.model.vo.BlogVO;
-import com.branch.result.PagePart;
+import com.branch.response.PageParam;
 import com.branch.service.BlogFollowerService;
 
 import com.branch.model.entity.Blog;
@@ -22,7 +22,7 @@ import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.redis.core.ZSetOperations;
 import org.springframework.stereotype.Service;
 import com.branch.service.BlogService;
-import com.branch.result.ScrollPart;
+import com.branch.response.ScrollParam;
 
 
 import java.util.ArrayList;
@@ -60,18 +60,18 @@ public class BlogServiceImpl extends ServiceImpl<BlogMapper, Blog> implements Bl
         return BeanUtil.toBean(blog, BlogDTO.class);
     }
      @Override
-    public PagePart<BlogVO> readAll(BlogPageDTO blogPageDTO) {
+    public PageParam<BlogVO> readAll(BlogPageDTO blogPageDTO) {
         IPage page = new Page(blogPageDTO.getPage(), blogPageDTO.getPageSize());
         IPage<Blog> blogPage = this.page(page);
         List<BlogVO> blogDTOList = blogPage.getRecords().stream()
                 .map(b -> BeanUtil.toBean(b,BlogVO.class))
                 .collect(Collectors.toList());
-        PagePart<BlogVO> pagePart = new PagePart<>();
-        pagePart.setList(blogDTOList);
-        pagePart.setTotal(blogPage.getTotal());
-        pagePart.setPageSize(blogPage.getSize());
-        pagePart.setPageNum(blogPage.getCurrent());
-        return pagePart;
+        PageParam<BlogVO> pageParam = new PageParam<>();
+        pageParam.setList(blogDTOList);
+        pageParam.setTotal(blogPage.getTotal());
+        pageParam.setPageSize(blogPage.getSize());
+        pageParam.setPageNum(blogPage.getCurrent());
+        return pageParam;
     }
 
     @Override
@@ -109,7 +109,7 @@ public class BlogServiceImpl extends ServiceImpl<BlogMapper, Blog> implements Bl
     }
 
     @Override
-    public ScrollPart followScroll(Long offset, Long current) {
+    public ScrollParam followScroll(Long offset, Long current) {
         if (current == null) {
             current = System.currentTimeMillis();
         }
@@ -133,7 +133,7 @@ public class BlogServiceImpl extends ServiceImpl<BlogMapper, Blog> implements Bl
             }
         }
         List<Blog> blogList = this.listByIds(ids);
-        ScrollPart next = new ScrollPart();
+        ScrollParam next = new ScrollParam();
         next.setList(blogList);
         next.setMinTime(minTime);
         next.setOffset(Long.valueOf(os));

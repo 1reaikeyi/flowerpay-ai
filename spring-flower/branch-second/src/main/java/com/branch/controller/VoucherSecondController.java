@@ -2,7 +2,7 @@ package com.branch.controller;
 
 
 import com.branch.model.dto.VoucherUseDTO;
-import com.branch.result.Result;
+import com.branch.response.Result;
 import com.branch.service.VoucherSecondService;
 import com.branch.service.VoucherUseService;
 import jakarta.annotation.Resource;

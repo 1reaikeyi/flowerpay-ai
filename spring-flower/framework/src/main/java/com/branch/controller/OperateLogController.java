@@ -2,8 +2,8 @@ package com.branch.controller;
 
 import com.branch.model.entity.OperateLog;
 import com.branch.model.vo.OperateLogVO;
-import com.branch.result.PagePart;
-import com.branch.result.Result;
+import com.branch.response.PageParam;
+import com.branch.response.Result;
 import com.branch.service.OperateLogService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -26,8 +26,8 @@ public class OperateLogController {
     private OperateLogService operateLogService;
     @GetMapping
     public Result read(@RequestBody OperateLog operateLog) {
-        PagePart<OperateLogVO> operateLogVOPagePart = operateLogService.readPage(operateLog);
-        return Result.success(operateLogVOPagePart);
+        PageParam<OperateLogVO> operateLogVOPageParam = operateLogService.readPage(operateLog);
+        return Result.success(operateLogVOPageParam);
     }
     @DeleteMapping
     public Result delete(List<Long> ids) {

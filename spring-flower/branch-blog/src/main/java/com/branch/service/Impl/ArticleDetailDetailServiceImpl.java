@@ -11,7 +11,7 @@ import com.branch.model.entity.Article;
 import com.branch.model.vo.ArticleDetailVO;
 import com.branch.service.mapper.ArticleMapper;
 import com.branch.service.mapper.ArticleDetailMapper;
-import com.branch.result.PagePart;
+import com.branch.response.PageParam;
 import lombok.extern.slf4j.Slf4j;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -62,7 +62,7 @@ public class ArticleDetailDetailServiceImpl extends ServiceImpl<ArticleDetailMap
     }
 
     @Override
-    public PagePart<ArticleDetailVO> queryPublishedPage(ArticleDetailPageDTO articleDetailPageDTO) {
+    public PageParam<ArticleDetailVO> queryPublishedPage(ArticleDetailPageDTO articleDetailPageDTO) {
         IPage<ArticleDetail> page = new Page<>(articleDetailPageDTO.getPage(), articleDetailPageDTO.getPageSize());
         IPage<ArticleDetail> detailPage = this.page(page);
         List<ArticleDetailVO> voList = detailPage.getRecords().stream()
@@ -79,12 +79,12 @@ public class ArticleDetailDetailServiceImpl extends ServiceImpl<ArticleDetailMap
                     .collect(Collectors.toMap(Article::getId, Article::getCategoryName, (a, b) -> a));
             voList.forEach(vo -> vo.setCategoryName(nameMap.get(vo.getCategoryId())));
         }
-        PagePart<ArticleDetailVO> pagePart = new PagePart<>();
-        pagePart.setList(voList);
-        pagePart.setTotal(detailPage.getTotal());
-        pagePart.setPageSize(detailPage.getSize());
-        pagePart.setPageNum(detailPage.getCurrent());
-        return pagePart;
+        PageParam<ArticleDetailVO> pageParam = new PageParam<>();
+        pageParam.setList(voList);
+        pageParam.setTotal(detailPage.getTotal());
+        pageParam.setPageSize(detailPage.getSize());
+        pageParam.setPageNum(detailPage.getCurrent());
+        return pageParam;
     }
 
 }

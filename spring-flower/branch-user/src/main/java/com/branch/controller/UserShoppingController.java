@@ -4,7 +4,7 @@ import com.branch.model.OperationSuccessEnum;
 import com.branch.model.dto.UserShoppingDTO;
 import com.branch.model.vo.UserShoppingVO;
 import com.branch.service.UserShoppingService;
-import com.branch.result.Result;
+import com.branch.response.Result;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;

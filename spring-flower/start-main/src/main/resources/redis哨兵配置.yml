@@ -1,17 +1,16 @@
 spring:
-  # redis配置文件
+  # redis配置文件（哨兵模式，可整体替换 redis.yml）
   data:
     redis:
-      # 主从节点访问密码（哨兵模式下不再需要配置 host/port）
       password: ${flower.redis.password}
-      # 数据库索引（0~15，主从及哨兵需保持一致）
       database: ${flower.redis.database}
       timeout: 3000ms
       sentinel:
-        # 主节点名称，必须与 redis-sentinel.conf 中 "sentinel monitor <name> ..." 一致
+        # 主节点名称，必须与 sentinel.conf 中 "sentinel monitor <name> ..." 一致
         master: mymaster
         nodes:
           - 192.168.80.128:27001
-          - 192.168.80.129:27002
-          - 192.168.80.130:27003
+          - 192.168.80.128:27002
+          - 192.168.80.128:27003
+        # 仅当哨兵自身配置了 requirepass 时才需要，否则删除本行
         password: ${flower.redis.password}

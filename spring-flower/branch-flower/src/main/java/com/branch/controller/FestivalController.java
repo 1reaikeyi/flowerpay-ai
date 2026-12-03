@@ -10,8 +10,8 @@ import com.branch.model.vo.FestivalDetailVO;
 import com.branch.model.vo.FestivalVO;
 import com.branch.service.FestivalService;
 import com.branch.model.OperationSuccessEnum;
-import com.branch.result.PagePart;
-import com.branch.result.Result;
+import com.branch.response.PageParam;
+import com.branch.response.Result;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -51,8 +51,8 @@ public class FestivalController {
     @OperationLogging(operation = OperationSuccessEnum.READ)
     @GetMapping("/all")
     public Result readPage(FestivalPageDTO festivalPageDTO) {
-        PagePart<FestivalVO> festivalVOPagePart = festivalService.readPage(festivalPageDTO);
-        return Result.success(festivalVOPagePart);
+        PageParam<FestivalVO> festivalVOPageParam = festivalService.readPage(festivalPageDTO);
+        return Result.success(festivalVOPageParam);
     }
 
     @PreAuthorize("hasRole('ADMIN')")

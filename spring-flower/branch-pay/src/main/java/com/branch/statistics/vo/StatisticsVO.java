@@ -1,4 +1,4 @@
-package start.statistics.vo;
+package com.branch.statistics.vo;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
