@@ -22,6 +22,12 @@
             <artifactId>framework</artifactId>
             <version>0.0.1-SNAPSHOT</version>
         </dependency>
+        <!-- S3 通用协议客户端（适配 AWS S3 / MinIO / OSS S3 兼容接口） -->
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>s3</artifactId>
+            <version>2.29.45</version>
+        </dependency>
         <!-- Lombok：编译期注解处理器 -->
         <dependency>
             <groupId>org.projectlombok</groupId>

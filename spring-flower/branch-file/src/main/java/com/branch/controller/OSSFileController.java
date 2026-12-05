@@ -34,11 +34,7 @@ public class OSSFileController {
     public ResponseEntity<Map<String, String>> uploadFile(@RequestParam("file") MultipartFile file) {
 
         Map<String, String> fileResult = new HashMap<>();
-        if (file.isEmpty()) {
-            fileResult.put("error", "请选择要上传的文件");
-            return ResponseEntity.badRequest().body(fileResult);
-        }
-
+        
         try {
             String originalFilename = file.getOriginalFilename();
             String extension = originalFilename.substring(originalFilename.lastIndexOf("."));

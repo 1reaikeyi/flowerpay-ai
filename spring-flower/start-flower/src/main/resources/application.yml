@@ -51,6 +51,13 @@ alioss:
   access-key-secret: ${PATH_alibaba_oss_secret}
   # 阿里云OSS 存储空间名称（相当于“网盘文件夹”）
   bucket-name: java-web-ai-wangnian
+# MinIO 配置（S3 协议，path-style）
+s3:
+  # MinIO 服务地址（API 端口）
+  endpoint: http://192.168.80.130:19000
+  access-key-id: oss
+  access-key-secret: kH7sK5Emba8y8LDDJfGuGOeVVLeHjCVXHV4WRAmz
+  bucket-name: oss
 # 支付宝支付配置
 alipay:
   gatewayUrl: ${flower.alipay.gateway-url:https://openapi-sandbox.dl.alipaydev.com/gateway.do}

@@ -25,7 +25,10 @@ public class AliOssUtil {
        String accessKeySecret = aliOssProperties.getAccessKeySecret();
        String bucketName = aliOssProperties.getBucketName();
        // 创建OSSClient实例。
-       OSS ossClient = new OSSClientBuilder().build(endpoint, accessKeyId, accessKeySecret);
+       OSS ossClient = new OSSClientBuilder().build(
+               endpoint,
+               accessKeyId,
+               accessKeySecret);
        try {
            // 创建PutObject请求。
            ossClient.putObject(bucketName, objectName, inputStream);

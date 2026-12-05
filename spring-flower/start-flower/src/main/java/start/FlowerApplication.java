@@ -21,9 +21,9 @@ import org.springframework.transaction.annotation.EnableTransactionManagement;
 //主程序入口
 @SpringBootApplication
 // 扫描bean组件
-@ComponentScan(basePackages = {"framework","com.branch","start"})
+@ComponentScan(basePackages = {"com.branch","start"})
 // 扫描mapper接口
-@MapperScan("com.branch.mapper")
+@MapperScan("com.branch.service.mapper")
 //aop
 @EnableAspectJAutoProxy(proxyTargetClass = true)
 // 开启spring-cache缓存

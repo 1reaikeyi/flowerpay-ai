@@ -28,7 +28,7 @@
     <modules>
         <module>framework</module>
         <module>system</module>
-        <module>start-main</module>
+        <module>start-flower</module>
         <module>start-ai</module>
         <module>start-generator</module>
         <module>branch-file</module>
