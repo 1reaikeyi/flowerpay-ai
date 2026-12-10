@@ -90,16 +90,17 @@ public class ChatImpl implements Chat {
                 .stream()
                 .chatResponse()
                 // 第一次输出内容时执行
-                // 出现异常时，删除标识
-                // 完成时执行，删除标识
                 .doFirst(() -> outputHash.put(sessionId, "true"))  // 将布尔值转换为字符串存入 Redis
-                .doOnError(throwable -> outputHash.delete(sessionId))
-                .doOnComplete(() -> outputHash.delete(sessionId))
-                .doOnCancel(() -> {
-                    this.saveStopHistoryRecord(conversationId, outputBuilder.toString());
+                // 完成时执行，删除标识
+                .doFinally(() -> outputHash.delete(sessionId))
+                // 控制是否继续：停止标记被删除时，先保存已输出内容，再终止流
+                .takeWhile(chatResponse -> {
+                    if (outputHash.get(sessionId) == null) {
+                        this.saveStopHistoryRecord(conversationId, outputBuilder.toString());
+                        return false;
+                    }
+                    return true;
                 })
-                //控制是否继续
-                .takeWhile(chatResponse -> outputHash.get(sessionId) != null)
                 // 流式返回的部分分块getResult() 可能为 null，直接跳过
                 .filter(chatResponse -> chatResponse != null
                         && chatResponse.getResult() != null

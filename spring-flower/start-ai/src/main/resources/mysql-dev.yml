@@ -6,4 +6,4 @@ flower:
     port: 3306
     database: use_flower
     username: root
-    password: ${MYSQL_PASSWORD}
+    password: ${DB_PASSWORD}

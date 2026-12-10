@@ -30,26 +30,24 @@ public class S3Util {
         this.s3Client = S3Client.builder()
                 .endpointOverride(URI.create(s3Properties.getEndpoint()))
                 .region(Region.US_EAST_1)
-                .credentialsProvider(StaticCredentialsProvider.create(
-                        AwsBasicCredentials.create(s3Properties.getAccessKeyId(), s3Properties.getAccessKeySecret())))
-                .serviceConfiguration(S3Configuration.builder()
-                        .pathStyleAccessEnabled(true)
-                        .build())
+                .credentialsProvider(StaticCredentialsProvider.create(AwsBasicCredentials.create(
+                        s3Properties.getAccessKeyId(), s3Properties.getAccessKeySecret())))
+                .serviceConfiguration(S3Configuration.builder().pathStyleAccessEnabled(true).build())
                 .build();
     }
 
     /**
-     * @param contentLength 流长度，S3 协议要求上传前必须已知大小
+     * @param fileLength 流长度，S3 协议要求上传前必须已知大小
      * @return 文件访问地址
      */
-    public String uploadFile(String objectName, InputStream inputStream, long contentLength, String contentType) {
+    public String uploadFile(String objectName, InputStream inputStream, long fileLength, String fileType) {
         PutObjectRequest request = PutObjectRequest.builder()
                 .bucket(s3Properties.getBucketName())
                 .key(objectName)
-                .contentType(contentType)
+                .contentType(fileType)
                 .build();
         try {
-            s3Client.putObject(request, RequestBody.fromInputStream(inputStream, contentLength));
+            s3Client.putObject(request, RequestBody.fromInputStream(inputStream, fileLength));
         } catch (SdkException e) {
             throw new IllegalStateException("S3 文件上传失败: " + objectName, e);
         }

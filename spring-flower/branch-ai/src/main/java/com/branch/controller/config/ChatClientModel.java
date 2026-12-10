@@ -41,26 +41,4 @@ public class ChatClientModel {
                 .defaultAdvisors(loggerAdvisor)
                 .build();
     }
-    
-    @Value("${spring.data.redis.password}")
-    private String auth;
-    @Value("${spring.data.redis.port}")
-    private int redisPort;
-    @Value("${spring.data.redis.host}")
-    private String redisHost;
-    private static final String database = "0";
-    @Bean
-    public JedisPooled jedisPooled() {
-        // 显式指定 database 0：RediSearch 向量索引仅支持 database 0
-        return new JedisPooled("redis://:"+auth+"@"+redisHost+":"+redisPort+"/"+database);
-    }
-
-    @Bean
-    public VectorStore vectorStore(JedisPooled jedisPooled, EmbeddingModel embeddingModel) {
-        return RedisVectorStore.builder(jedisPooled, embeddingModel)
-                .indexName("spring-ai-index")
-                .prefix("emb:")
-                .initializeSchema(true)
-                .build();
-    }
 }

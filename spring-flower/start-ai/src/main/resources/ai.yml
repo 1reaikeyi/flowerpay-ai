@@ -12,10 +12,9 @@ spring:
           dimensions: 1024
           encoding-format: float
     vectorstore:
-      redis:
+      postgres:
         initialize-schema: true
-        index-name: spring-ai-index
-        prefix: "emb:"
+        table-name: flower_vector
   config:
     import: classpath:session.yml
 logging:

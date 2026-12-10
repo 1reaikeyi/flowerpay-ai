@@ -25,13 +25,17 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/oss")
 @Slf4j
-public class OSSFileController {
+public class AliOSSFileController {
     //存储 公共数据
     @Autowired
     private AliOssUtil aliOss;
 
     @PostMapping
     public ResponseEntity<Map<String, String>> uploadFile(@RequestParam("file") MultipartFile file) {
+
+        if (file.isEmpty()) {
+            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+        }
 
         Map<String, String> fileResult = new HashMap<>();
         
@@ -44,8 +48,7 @@ public class OSSFileController {
             fileResult.put("url", url);
             fileResult.put("filename", originalFilename);
 
-            log.info("url:{}", url);
-            log.info("filename:{}", originalFilename);
+            log.info("url:{} -> filename:{}", url,originalFilename);
 
             return ResponseEntity.ok(fileResult);
         } catch (IOException e) {

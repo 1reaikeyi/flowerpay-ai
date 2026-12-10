@@ -4,6 +4,8 @@ import com.branch.response.Result;
 import com.branch.util.S3Util;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.util.StreamUtils;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -20,6 +22,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.UUID;
 
 /**
@@ -34,21 +38,26 @@ public class FileController {
     private S3Util s3Util;
 
     @PostMapping
-    public Result upload(@RequestParam("file") MultipartFile file) {
+    public ResponseEntity<Map<String, String>> upload(@RequestParam("file") MultipartFile file) {
         if (file == null || file.isEmpty()) {
-            return Result.error("请选择要上传的文件");
+            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
         }
+        Map<String, String> fileResult = new HashMap<>();
+
         String originalFilename = file.getOriginalFilename();
         String extension = originalFilename.substring(originalFilename.lastIndexOf("."));
         String objectName = UUID.randomUUID() + extension;
 
         try (InputStream inputStream = file.getInputStream()) {
             String url = s3Util.uploadFile(objectName, inputStream, file.getSize(), file.getContentType());
+            fileResult.put("url", url);
+            fileResult.put("filename", originalFilename);
             log.info("文件上传成功: {} -> {}", originalFilename, url);
-            return Result.success(url);
+            return ResponseEntity.ok(fileResult);
         } catch (IOException e) {
             log.error("文件上传失败: {}", originalFilename, e);
-            return Result.error("文件上传失败: " + e.getMessage());
+            fileResult.put("error", "文件上传失败: " + e.getMessage());
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(fileResult);
         }
     }
 
