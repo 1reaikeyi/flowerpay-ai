@@ -11,12 +11,15 @@ spring:
           model: qwen3.7-text-embedding
           dimensions: 1024
           encoding-format: float
-    vectorstore:
-      postgres:
-        initialize-schema: true
+    vector-store:
+      pgvector:
+        schema-name: public
         table-name: flower_vector
+        dimensions: 1024
+        initialize-schema: true
   config:
     import: classpath:session.yml
+    
 logging:
   level:
     org.springframework.ai: info

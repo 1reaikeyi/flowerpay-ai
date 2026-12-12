@@ -123,7 +123,7 @@ public class SecurityConfig {
                                 "/user/register",
                                 "/user/login",
                                 "/admin/register/admin",
-                                "/admin/register/emplouee",
+                                "/admin/register/employee",
                                 "/admin/login").permitAll()
                         // 只拦截
                         .requestMatchers("/admin/**").hasRole("ADMIN")

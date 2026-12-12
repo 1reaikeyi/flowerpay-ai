@@ -1,4 +1,4 @@
-package com.branch.service.memory.mysql;
+package com.branch.service.memory.postgre;
 
 import com.branch.mapper.ChatRecordMapper;
 import com.branch.model.entity.ChatRecord;

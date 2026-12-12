@@ -1,0 +1,8 @@
+flower:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    host: 192.168.80.130
+    port: 5432
+    database: use_flower
+    username: postgres
+    password: ${DB_PASSWORD}

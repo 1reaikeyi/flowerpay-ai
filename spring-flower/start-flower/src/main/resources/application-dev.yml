@@ -1,12 +1,12 @@
-port: 8080
+#端口
+server:
+  port: 8080
+# 日志配置
 logging:
-  record: info
-  web: info
-spring:
-  application:
-    name: main-flower
-  config:
-    import: classpath:mysql-dev.yml, classpath:redis-dev.yml
+  level:
+    root: info
+    org.springframework.web: info
+    org.springframework.web.bind: info
 
 
 

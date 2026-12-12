@@ -23,7 +23,7 @@ import org.springframework.transaction.annotation.EnableTransactionManagement;
 // 扫描bean组件
 @ComponentScan(basePackages = {"com.branch","start"})
 // 扫描mapper接口
-@MapperScan("com.branch.service.mapper")
+@MapperScan({"com.branch.service.mapper", "com.branch.mapper"})
 //aop
 @EnableAspectJAutoProxy(proxyTargetClass = true)
 // 开启spring-cache缓存

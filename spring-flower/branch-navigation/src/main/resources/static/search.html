@@ -47,9 +47,6 @@
             font-style: normal;
         }
     </style>
-    <script type="text/javascript">
-
-    </script>
     <!-- 高德地图 JS API 2.0，plugin 参数用于加载插件（比例尺） -->
     <script type="text/javascript"
             src="https://webapi.amap.com/maps?v=2.0&key=8504568070dfdad8a7c57fb56f2c20c4&plugin=AMap.Scale"></script>
@@ -65,51 +62,13 @@
     //保存当前地图上的覆盖物，便于统一清除
     var markers = [];
 
-    //写死的数据，字段与后端 Java 类返回的 JSON 保持一致：name、price、total、longitude、latitude
-    var HOUSE_DATA = [
-        {"name": "徐汇", "price": "1000.43", "total": "6584", "longitude": 121.43676, "latitude": 31.18831},
-        {"name": "黄浦", "price": "1000.19", "total": "7374", "longitude": 121.49295, "latitude": 31.22337},
-        {"name": "长宁", "price": "1000.34", "total": "4380", "longitude": 121.42462, "latitude": 31.22036},
-        {"name": "静安", "price": "1000.34", "total": "8077", "longitude": 121.4444, "latitude": 31.22884},
-        {"name": "普陀", "price": "1000.14", "total": "5176", "longitude": 121.39703, "latitude": 31.24951},
-        {"name": "金山", "price": "1000.67", "total": "6", "longitude": 121.34164, "latitude": 30.74163},
-        {"name": "松江", "price": "1000.71", "total": "14", "longitude": 121.22879, "latitude": 31.03222},
-        {"name": "青浦", "price": "1000.11", "total": "751", "longitude": 121.12417, "latitude": 31.14974},
-        {"name": "奉贤", "price": "1100.63", "total": "35", "longitude": 121.47412, "latitude": 30.9179},
-        {"name": "浦东", "price": "1000.22", "total": "8294", "longitude": 121.5447, "latitude": 31.22249},
-        {"name": "嘉定", "price": "1000.45", "total": "1620", "longitude": 121.2655, "latitude": 31.37473},
-        {"name": "宝山", "price": "1000.65", "total": "102", "longitude": 121.4891, "latitude": 31.4045},
-        {"name": "闵行", "price": "1000.15", "total": "941", "longitude": 121.38162, "latitude": 31.11246},
-        {"name": "杨浦", "price": "1000.78", "total": "2747", "longitude": 121.526, "latitude": 31.2595},
-        {"name": "虹口", "price": "1000.81", "total": "4187", "longitude": 121.48162, "latitude": 31.27788}
-    ];
-
     function showInfo(map) {
-        var bound = map.getBounds(); //可视范围矩形坐标，getSouthWest 为西南角，getNorthEast 为东北角
-        if (!bound) {
-            return;
-        }
-        var sw = bound.getSouthWest();
-        var ne = bound.getNorthEast();
-        var zoom = map.getZoom(); //缩放级别
-        axios.get("/house/search", {
-            params: {
-                maxLongitude: ne.getLng(),
-                minLongitude: sw.getLng(),
-                maxLatitude: ne.getLat(),
-                minLatitude: sw.getLat(),
-                zoom: zoom
-            }
-        }).then(function (response) {
-            var data = response.data;
+        axios.get("/house/search").then(function (response) {
             clearMapMarker(map);
-            //后端（普通 Java 类）返回数据时用它，返回空则用写死的数据
-            showMapMarker(Array.isArray(data) && data.length > 0 ? data : HOUSE_DATA, map);
+            showMapMarker(Array.isArray(response.data) ? response.data : [], map);
         }).catch(function (error) {
-            //接口还没通时，退回到写死的数据，保证地图上有标注
-            console.warn("请求 /house/search 失败，使用本地数据", error);
+            console.warn("请求 /house/search 失败", error);
             clearMapMarker(map);
-            showMapMarker(HOUSE_DATA, map);
         });
     }
 

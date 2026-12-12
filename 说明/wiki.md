@@ -70,18 +70,15 @@ spring-flower/
 │   ├── model / service
 │   └── resources/                   # second.lua / second-async.lua / second-rollback.lua
 │
-├── branch-navigation/               # 房源搜索（Redis JSON + Redisson Lua）
+├── branch-navigation/               # 房源搜索（PostgreSQL + MyBatis）
 │   ├── controller/                  # HouseSearchController
-│   ├── model/                       # House / Community / District / BusinessCircle / GeoPoint + vo
-│   └── service/
+│   ├── model/                       # vo/HouseResultVo
+│   └── service/                     # HouseSearchService + mapper
 │
-├── start-main/                      # 主业务服务（8080）
-│   ├── java/start/                  # config / monitor / paysubmit / statistics / websocket / FlowerApplication
-│   └── resources/                   # application·mysql·redis yml（redis 含单机 / 哨兵 / 集群三套）、logback、static
-│
-├── start-ai/                        # AI 服务（8081）
-│   ├── java/start/                  # config / AIApplication
-│   └── resources/                   # ai.yml / application.yml / mysql·redis yml / session.yml / system-message.txt
+├── start-flower/                    # 唯一启动模块（业务 + AI，8080）
+│   ├── java/start/                  # config / monitor / paysubmit / websocket / FlowerApplication
+│   └── resources/                   # application·postgre·redis yml（redis 含单机 / 哨兵 / 集群三套）、
+│                                    # ai.yml / session.yml / system-message.txt、logback、static
 │
 ├── start-generator/                 # 代码生成器
 │

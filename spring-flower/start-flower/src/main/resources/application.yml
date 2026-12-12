@@ -1,14 +1,6 @@
-#端口
-server:
-  port: ${port}
-# 日志配置
-logging:
-  level:
-    root: ${logging.record:info}
-    org.springframework.web: ${logging.web:info}
-    org.springframework.web.bind: ${logging.web:info}
-# springIOC
 spring:
+  application:
+    name: flower
   # 项目配置文件
   profiles:
     active: dev
@@ -24,8 +16,11 @@ spring:
       max-request-size: 10MB
   # 导入文件
   config:
-    import: classpath:redis.yml,classpath:mysql.yml
-
+    import:
+      - classpath:redis.yml
+      - classpath:postgre.yml
+      - classpath:ai.yml
+      - classpath:postgre-dev.yml
 
 # jwt配置
 jwt:

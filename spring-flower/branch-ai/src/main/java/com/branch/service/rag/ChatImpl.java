@@ -56,7 +56,7 @@ public class ChatImpl implements Chat {
 
         sessionService.updateSessionTitle(sessionId, question);
         /**
-         * 实现类 memory.MysqlChatMemoryRepository.java
+         * 实现类 memory.SQLChatMemoryRepository.java
          * public List<Message> findByConversationId(String conversationId) {}自动查询加入session
          */
         var conversationId = Chat.getConversationId(sessionId);
@@ -92,7 +92,7 @@ public class ChatImpl implements Chat {
                 // 第一次输出内容时执行
                 .doFirst(() -> outputHash.put(sessionId, "true"))  // 将布尔值转换为字符串存入 Redis
                 // 完成时执行，删除标识
-                .doFinally(() -> outputHash.delete(sessionId))
+                .doFinally(signal -> outputHash.delete(sessionId))
                 // 控制是否继续：停止标记被删除时，先保存已输出内容，再终止流
                 .takeWhile(chatResponse -> {
                     if (outputHash.get(sessionId) == null) {

@@ -10,7 +10,7 @@ import com.branch.mapper.SessionMapper;
 import com.branch.properties.SessionProperties;
 
 import com.branch.service.memory.AssistantMessageBO;
-import com.branch.service.memory.mysql.ChatRecordService;
+import com.branch.service.memory.postgre.ChatRecordService;
 import com.branch.service.rag.Chat;
 import cn.hutool.core.bean.BeanUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;

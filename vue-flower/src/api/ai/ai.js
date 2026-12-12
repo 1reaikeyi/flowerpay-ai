@@ -1,10 +1,10 @@
 /**
  * AI 助手 API（对齐后端 branch-ai 模块）
- * 后端服务端口 8081，经 vite 代理 /ai 转发（rewrite 去掉 /ai 前缀）
+ * 后端服务端口 8080（start-flower 单模块），统一走 vite 代理 /api 转发（rewrite 去掉 /api 前缀）
  * 后端统一返回 Result { code, msg, data }（成功 code=200）；
  */
 
-const BASE = '/ai'
+const BASE = '/api'
 
 // 当前流式请求的 AbortController，用于前端本地中止生成（不依赖后端 stop 接口）
 let abortController = null

@@ -5,7 +5,7 @@ spring:
   application:
     name: branch-flower-generator
   config:
-    import: classpath:mysql-dev.yml
+    import: classpath:postgre-dev.yml
 
 
 

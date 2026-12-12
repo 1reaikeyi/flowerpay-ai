@@ -5,7 +5,7 @@ import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.StrUtil;
 import com.branch.model.enums.ChatEventTypeEnum;
 import com.branch.model.vo.ChatEventVO;
-import com.branch.service.memory.mysql.ChatRecordService;
+import com.branch.service.memory.postgre.ChatRecordService;
 import com.branch.service.session.SessionService;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;

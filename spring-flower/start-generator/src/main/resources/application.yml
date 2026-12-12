@@ -14,7 +14,7 @@ spring:
     active: dev
   # 导入文件
   config:
-    import: classpath:mysql.yml
+    import: classpath:postgre.yml
 
 
 

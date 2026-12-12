@@ -1,4 +1,4 @@
-package com.branch.service.memory.mysql;
+package com.branch.service.memory.postgre;
 
 import com.branch.model.entity.ChatRecord;
 import com.branch.service.memory.MessageUtil;
@@ -11,7 +11,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.List;
 @Component
-public class MysqlChatMemoryRepository implements ChatMemoryRepository {
+public class SQLChatMemoryRepository implements ChatMemoryRepository {
 
     @Autowired
     private ChatRecordService chatRecordService;

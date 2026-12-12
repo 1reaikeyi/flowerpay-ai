@@ -1,9 +1,9 @@
 spring:
-  # 数据库配置
+  # PostgreSQL 数据库配置
   datasource:
     type: com.alibaba.druid.pool.DruidDataSource
     driver-class-name: ${flower.datasource.driver-class-name}
-    url: jdbc:mysql://${flower.datasource.host}:${flower.datasource.port}/${flower.datasource.database}
+    url: jdbc:postgresql://${flower.datasource.host}:${flower.datasource.port}/${flower.datasource.database}
     username: ${flower.datasource.username}
     password: ${flower.datasource.password}
     druid:
@@ -15,8 +15,8 @@ spring:
       test-while-idle: true
       test-on-borrow: false
       test-on-return: false
-      # 过滤器：stat统计SQL、wall防火墙、slf4j日志，druidFilter需用全限定类名（非Druid内置别名）
-      filters: stat,wall,slf4j,framework.mybatis.DruidFilter
+      # 过滤器：stat统计SQL、slf4j日志，druidFilter需用全限定类名（非Druid内置别名）
+      filters: stat,slf4j,com.branch.framework.mybatis.DruidFilter
       # stat监控配置 慢SQL
       filter:
         stat:
@@ -43,3 +43,5 @@ mybatis-plus:
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
     #开启驼峰命名
     map-underscore-to-camel-case: true
+
+

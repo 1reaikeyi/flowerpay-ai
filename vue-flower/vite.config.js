@@ -33,11 +33,6 @@ export default defineConfig(({ mode }) => {
     },
     server: {
       proxy: {
-        '/ai': {
-          target: env.VITE_AI_TARGET,
-          changeOrigin: true,
-          rewrite: (path) => path.replace(/^\/ai/, '')
-        },
         '/api': {
           target: env.VITE_API_TARGET,
           changeOrigin: true,
