@@ -1,4 +1,4 @@
-package com.branch.controller.graph;
+package com.branch.service.graph;
 
 import cn.hutool.core.lang.UUID;
 import com.branch.service.tool.ToolService;

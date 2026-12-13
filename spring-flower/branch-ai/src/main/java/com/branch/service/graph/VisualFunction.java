@@ -1,4 +1,4 @@
-package com.branch.controller.graph;
+package com.branch.service.graph;
 
 import com.branch.service.visual.VisualService;
 import com.alibaba.cloud.ai.graph.OverAllState;
