@@ -22,10 +22,9 @@ public class ChatClientModel {
     @Bean
     public ChatClient toolClient(OpenAiChatModel model,
                                  @Qualifier("loggerAdvisor") Advisor loggerAdvisor,
-                                 @Qualifier("memoryAdvisor") Advisor messageMemoryAdvisor,
-                                 FlowerTool flowerTool) {  // 日志记录器)
+                                 FlowerTool flowerTool) {
         return ChatClient.builder(model)
-                .defaultAdvisors(loggerAdvisor, messageMemoryAdvisor)
+                .defaultAdvisors(loggerAdvisor)
                 .defaultTools(flowerTool)
                 .build();
     }

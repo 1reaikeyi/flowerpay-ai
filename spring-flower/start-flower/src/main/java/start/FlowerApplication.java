@@ -1,8 +1,5 @@
 package start;
 
-
-
-
 import com.branch.framework.properties.AliOssProperties;
 import com.branch.framework.properties.JwtProperties;
 import lombok.extern.slf4j.Slf4j;
