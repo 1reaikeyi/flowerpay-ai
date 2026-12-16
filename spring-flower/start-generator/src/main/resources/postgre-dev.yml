@@ -1,8 +1,7 @@
 flower:
-  # PostgreSQL 数据库配置
   datasource:
     driver-class-name: org.postgresql.Driver
-    host: localhost
+    host: 192.168.80.130
     port: 5432
     database: use_flower
     username: postgres

@@ -1,11 +1,12 @@
 #端口
 server:
   port: 8082
-spring:
-  application:
-    name: branch-flower-generator
-  config:
-    import: classpath:postgre-dev.yml
+# 日志配置
+logging:
+  level:
+    root: ${logging.record:info}
+    org.springframework.web: ${logging.web:info}
+    org.springframework.web.bind: ${logging.web:info}
 
 
 
